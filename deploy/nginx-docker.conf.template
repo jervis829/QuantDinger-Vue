@@ -28,6 +28,12 @@ server {
         access_log off;
     }
 
+    location ~* \.html$ {
+        add_header Cache-Control "no-store, no-cache, must-revalidate" always;
+        add_header Pragma "no-cache" always;
+        expires 0;
+    }
+
     # API proxy to backend. ${BACKEND_URL} is substituted at container start by
     # the official nginx image's envsubst step (NGINX_ENVSUBST_FILTER pins it
     # to BACKEND_URL so $host/$remote_addr/etc. below stay literal).
