@@ -4106,7 +4106,7 @@ const locale = {
   "menu.dashboard.portfolio": "资产监测",
   "menu.dashboard.scriptStrategies": "脚本",
   "menu.dashboard.signalRobot": "信号机器人",
-  "menu.dashboard.strategyCenter": "实盘",
+  "menu.dashboard.strategyCenter": "策略中心",
   "menu.dashboard.strategyIde": "策略",
   "menu.dashboard.tradingAssistant": "实盘",
   "menu.dashboard.tradingBot": "策略模板",

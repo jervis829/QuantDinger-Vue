@@ -358,7 +358,7 @@ const locale = {
   "menu.dashboard.tradingBot": "Strategy Template",
   "menu.dashboard.brokerAccounts": "Account",
   "menu.dashboard.scriptStrategies": "Script",
-  "menu.dashboard.strategyCenter": "Live",
+  "menu.dashboard.strategyCenter": "Strategy Center",
   "menu.dashboard.executorStrategies": "Trading Robots",
   "executorStrategies.kicker": "Automated trading",
   "executorStrategies.title": "Trading Robots",
