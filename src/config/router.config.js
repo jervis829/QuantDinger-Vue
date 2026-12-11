@@ -21,7 +21,7 @@ export const asyncRouterMap = [
         component: () => import('@/views/ai-analysis'),
         meta: { title: 'menu.dashboard.aiAssetAnalysis', keepAlive: true, icon: 'appstore', permission: ['dashboard'] }
       },
-      // Unified strategy workspace entry.
+      // Strategy (list + detail) - single entry.
       {
         path: '/strategy-center',
         name: 'StrategyCenter',
@@ -35,11 +35,12 @@ export const asyncRouterMap = [
         component: () => import('@/views/indicator-community'),
         meta: { title: 'menu.dashboard.community', keepAlive: false, icon: 'shop', permission: ['dashboard'], capability: 'marketplace_enabled' }
       },
-      // Strategy IDE.
+      // Strategy IDE (kept for deep links, no separate menu).
       {
         path: '/strategy-ide',
         name: 'StrategyIDE',
         component: () => import('@/views/strategy-ide'),
+        hidden: true,
         meta: { title: 'menu.dashboard.strategyIde', keepAlive: true, icon: 'code', permission: ['dashboard'] }
       },
       {

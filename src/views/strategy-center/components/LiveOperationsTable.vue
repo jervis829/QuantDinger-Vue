@@ -190,6 +190,7 @@
                 </a-button>
               </a-popconfirm>
             </div>
+            <a-button icon="code" @click="openStrategyIde(selectedStrategy)">{{ $t('strategyCenter.console.openIde') }}</a-button>
             <a-button icon="edit" :disabled="isRunning(selectedStrategy) || isStopping(selectedStrategy)" @click="$emit('edit', selectedStrategy)">{{ $t('trading-assistant.editStrategy') }}</a-button>
             <a-popconfirm
               :title="$t('trading-assistant.messages.deleteConfirmWithName', { name: selectedStrategy.strategy_name || '-' })"
@@ -582,6 +583,14 @@ export default {
     if (this.chart) this.chart.dispose()
   },
   methods: {
+    openStrategyIde (strategy) {
+      const sourceId = Number(strategy && (strategy.script_source_id || strategy.scriptSourceId || strategy.strategy_type) || 0)
+      if (!sourceId) {
+        this.$message.warning(this.$t('strategyCenter.console.openIdeMissingSource'))
+        return
+      }
+      this.$router.push({ path: '/strategy-ide', query: { sourceId: String(sourceId) } }).catch(() => {})
+    },
     clampCurrentPage () {
       const lastPage = Math.max(1, Math.ceil(this.filteredStrategies.length / this.pageSize))
       this.currentPage = Math.min(this.currentPage, lastPage)
@@ -683,7 +692,10 @@ export default {
       const rawSymbol = String(this.symbol(strategy) || '')
       return this.isPortfolio(strategy) ? rawSymbol.replace(/^(basket|universe):/i, '') : rawSymbol
     },
-    executionLabel (strategy) { return this.executionMode(strategy) === 'live' ? this.$t('systemOverview.live') : this.$t('systemOverview.signal') },
+    executionLabel (strategy) {
+      if (strategy && strategy.execution_mode_label) return strategy.execution_mode_label
+      return this.executionMode(strategy) === 'live' ? this.$t('systemOverview.live') : this.$t('trading-assistant.form.executionModeSimulated')
+    },
     symbol (strategy) { return strategySymbol(strategy) },
     timeframe (strategy) {
       return String(strategyTradingConfig(strategy).timeframe || strategy.timeframe || '')
