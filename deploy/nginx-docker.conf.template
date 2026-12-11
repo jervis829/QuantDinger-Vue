@@ -52,6 +52,7 @@ server {
 
     # Vue Router uses hash routes, so only the site root needs the app shell.
     location = / {
+        add_header Cache-Control "no-store, no-cache, must-revalidate" always;
         try_files /index.html =404;
     }
 

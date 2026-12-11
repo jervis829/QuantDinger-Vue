@@ -3834,7 +3834,7 @@ const locale = {
   "menu.dashboard.scriptStrategies": "スクリプト戦略",
   "menu.dashboard.settings": "設定",
   "menu.dashboard.signalRobot": "シグナルロボット",
-  "menu.dashboard.strategyCenter": "ライブ監視",
+  "menu.dashboard.strategyCenter": "戦略",
   "menu.dashboard.strategyIde": "戦略開発",
   "menu.dashboard.tradingAssistant": "指標戦略",
   "menu.dashboard.tradingBot": "テンプレート戦略",

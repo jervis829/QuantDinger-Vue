@@ -3834,7 +3834,7 @@ const locale = {
   "menu.dashboard.scriptStrategies": "Chiến lược kịch bản",
   "menu.dashboard.settings": "Cài đặt",
   "menu.dashboard.signalRobot": "Robot tín hiệu",
-  "menu.dashboard.strategyCenter": "Giám sát live",
+  "menu.dashboard.strategyCenter": "Chiến lược",
   "menu.dashboard.strategyIde": "Phát triển chiến lược",
   "menu.dashboard.tradingAssistant": "Chiến lược chỉ báo",
   "menu.dashboard.tradingBot": "Chiến lược mẫu",

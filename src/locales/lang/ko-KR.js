@@ -3834,7 +3834,7 @@ const locale = {
   "menu.dashboard.scriptStrategies": "스크립트 전략",
   "menu.dashboard.settings": "설정",
   "menu.dashboard.signalRobot": "신호 로봇",
-  "menu.dashboard.strategyCenter": "실전 모니터링",
+  "menu.dashboard.strategyCenter": "전략",
   "menu.dashboard.strategyIde": "전략 개발",
   "menu.dashboard.tradingAssistant": "지표 전략",
   "menu.dashboard.tradingBot": "템플릿 전략",

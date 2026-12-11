@@ -3834,7 +3834,7 @@ const locale = {
   "menu.dashboard.scriptStrategies": "กลยุทธ์การเขียนบท",
   "menu.dashboard.settings": "ตั้งค่า",
   "menu.dashboard.signalRobot": "หุ่นยนต์ส่งสัญญาณ",
-  "menu.dashboard.strategyCenter": "ติดตามการใช้งานจริง",
+  "menu.dashboard.strategyCenter": "กลยุทธ์",
   "menu.dashboard.strategyIde": "พัฒนากลยุทธ์",
   "menu.dashboard.tradingAssistant": "กลยุทธ์ตัวชี้วัด",
   "menu.dashboard.tradingBot": "กลยุทธ์แม่แบบ",

@@ -3834,7 +3834,7 @@ const locale = {
   "menu.dashboard.scriptStrategies": "Drehbuchstrategien",
   "menu.dashboard.settings": "Einstellungen",
   "menu.dashboard.signalRobot": "Signalroboter",
-  "menu.dashboard.strategyCenter": "Live-Monitoring",
+  "menu.dashboard.strategyCenter": "Strategie",
   "menu.dashboard.strategyIde": "Strategieentwicklung",
   "menu.dashboard.tradingAssistant": "Indikatorstrategien",
   "menu.dashboard.tradingBot": "Vorlagenstrategie",

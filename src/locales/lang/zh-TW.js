@@ -3834,7 +3834,7 @@ const locale = {
   "menu.dashboard.scriptStrategies": "腳本策略",
   "menu.dashboard.settings": "系統設定",
   "menu.dashboard.signalRobot": "訊號機器人",
-  "menu.dashboard.strategyCenter": "實盤監測",
+  "menu.dashboard.strategyCenter": "策略",
   "menu.dashboard.strategyIde": "策略研發",
   "menu.dashboard.tradingAssistant": "指標策略",
   "menu.dashboard.tradingBot": "範本策略",

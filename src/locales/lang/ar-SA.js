@@ -3834,7 +3834,7 @@ const locale = {
   "menu.dashboard.scriptStrategies": "استراتيجيات كتابة السيناريو",
   "menu.dashboard.settings": "الإعدادات",
   "menu.dashboard.signalRobot": "روبوت الإشارة",
-  "menu.dashboard.strategyCenter": "مراقبة التداول الحي",
+  "menu.dashboard.strategyCenter": "الاستراتيجيات",
   "menu.dashboard.strategyIde": "مختبر الاستراتيجيات",
   "menu.dashboard.tradingAssistant": "استراتيجيات المؤشرات",
   "menu.dashboard.tradingBot": "استراتيجية القالب",
