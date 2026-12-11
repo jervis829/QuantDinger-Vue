@@ -115,6 +115,7 @@
             <a-radio-group v-model="form.execution_mode" class="compact-segmented compact-segmented--auto" button-style="solid">
               <a-radio-button value="live">{{ t('executorStrategies.live') }}</a-radio-button>
               <a-radio-button value="signal">{{ t('executorStrategies.signal') }}</a-radio-button>
+              <a-radio-button value="simulated">{{ t('executorStrategies.simulated') }}</a-radio-button>
             </a-radio-group>
           </div>
 
@@ -1110,7 +1111,7 @@ export default {
         timeframe: '1m',
         side: 'long',
         market_type: 'swap',
-        execution_mode: 'live',
+        execution_mode: 'simulated',
         dynamic_anchor: true,
         start_price: 0.98,
         end_price: 1.02,
@@ -1294,6 +1295,7 @@ export default {
       delete templateConfig.leverage
       return {
         ...templateConfig,
+        execution_mode: this.form.execution_mode === 'simulated' ? 'signal' : this.form.execution_mode,
         exchange_config: credential
           ? { credential_id: credential.id, exchange_id: credential.exchange_id }
           : {}
@@ -1324,7 +1326,7 @@ export default {
         if (this.embedded) {
           const res = await generateExecutorStrategy({
             ...this.payload(),
-            execution_mode: 'signal',
+            execution_mode: this.form.execution_mode === 'simulated' ? 'signal' : (this.form.execution_mode || 'signal'),
             exchange_config: {}
           })
           const body = res && (res.data || res)

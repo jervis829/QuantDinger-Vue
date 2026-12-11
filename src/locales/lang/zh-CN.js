@@ -3022,6 +3022,7 @@ const locale = {
   "executorStrategies.short": "做空",
   "executorStrategies.side": "方向",
   "executorStrategies.signal": "仅通知",
+  "executorStrategies.simulated": "模拟盘",
   "executorStrategies.spot": "现货",
   "executorStrategies.startPrice": "起始价格",
   "executorStrategies.stepMultiplier": "间距倍数",
@@ -6254,6 +6255,8 @@ const locale = {
   "trading-assistant.form.executionModeLiveDesc": "策略直接连接交易账户并自动执行真实下单，适合已经完成风控确认的场景。",
   "trading-assistant.form.executionModeSignal": "仅信号通知",
   "trading-assistant.form.executionModeSignalDesc": "系统只发送策略信号与提醒，由你手动决定是否下单。",
+  "trading-assistant.form.executionModeSimulated": "模拟盘",
+  "trading-assistant.form.executionModeSimulatedDesc": "使用虚拟资金按真实行情撮合模拟成交，不连接交易所实盘账户。",
   "trading-assistant.form.executionSectionDesc": "先选择策略运行方式。若当前市场支持实盘，可直接切换为自动交易。",
   "trading-assistant.form.executionSectionTitle": "执行方式",
   "trading-assistant.form.fallbackToMarket": "挂单失败降级市价",
@@ -8258,5 +8261,10 @@ export default {
   "settings.universeSync.fixedHistoryWithCodes": "以下标的池没有可靠的历史成分，已从所选日期起固定使用本次同步的成分：{codes}。",
   "settings.universeSync.historyUnavailableWithCodes": "当前快照已更新；以下标的池暂无可靠的历史成分来源：{codes}。",
   "universe.invalidHistoryDate": "请选择不晚于今天的有效历史起点。",
-  "universe.historySourceUnavailable": "该标的池暂无经过验证的历史成分来源。"
+  "universe.historySourceUnavailable": "该标的池暂无经过验证的历史成分来源。",
+  "strategyV2.simulatedSourceHint": "模拟盘会按真实行情运行策略并记录虚拟成交，不会向交易所下真实订单。",
+  "strategyCenter.editor.signalExecutionModeDesc": "仅发送信号提醒，不自动下单。",
+  "strategyCenter.editor.paperCapitalCurrencyHint": "模拟盘虚拟资金（{currency}），按真实行情模拟成交。",
+  "strategyCenter.editor.paperCapitalGenericHint": "模拟盘使用虚拟资金，按真实行情模拟成交。",
+  "strategyCenter.editor.capitalCurrencyGenericHint": "投入资金将作为该策略的运行预算。",
 }

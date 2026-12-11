@@ -178,7 +178,7 @@
               <div class="execution-panel__head">
                 <div>
                   <strong>{{ $t('trading-assistant.form.executionMode') }}</strong>
-                  <span>{{ $t(model.executionMode === 'live' ? 'strategyV2.liveSourceHint' : 'strategyV2.signalSourceHint') }}</span>
+                  <span>{{ $t(model.executionMode === 'live' ? 'strategyV2.liveSourceHint' : (model.executionMode === 'simulated' ? 'strategyV2.simulatedSourceHint' : 'strategyV2.signalSourceHint')) }}</span>
                 </div>
               </div>
               <a-radio-group
@@ -207,6 +207,16 @@
                     <span>{{ $t('strategyCenter.editor.signalExecutionModeDesc') }}</span>
                   </span>
                 </a-radio>
+                <a-radio
+                  value="simulated"
+                  class="execution-mode-card"
+                  :class="{ 'is-selected': model.executionMode === 'simulated' }">
+                  <span class="execution-mode-card__icon" aria-hidden="true"><a-icon type="experiment" /></span>
+                  <span class="execution-mode-card__copy">
+                    <strong>{{ $t('trading-assistant.form.executionModeSimulated') }}</strong>
+                    <span>{{ $t('trading-assistant.form.executionModeSimulatedDesc') }}</span>
+                  </span>
+                </a-radio>
               </a-radio-group>
             </div>
 
@@ -214,10 +224,10 @@
               <a-form-item :label="$t(capitalFieldLabelKey)" required>
                 <a-input-number v-model="model.initialCapital" :min="1" :max="1000000000" :precision="2" :step="1000" />
                 <div v-if="capitalCurrency" class="field-hint">
-                  {{ $t(model.executionMode === 'signal' ? 'strategyCenter.editor.paperCapitalCurrencyHint' : 'strategyV2.capitalCurrencyHint', { currency: capitalCurrency }) }}
+                  {{ $t(model.executionMode !== 'live' ? 'strategyCenter.editor.paperCapitalCurrencyHint' : 'strategyV2.capitalCurrencyHint', { currency: capitalCurrency }) }}
                 </div>
                 <div v-else class="field-hint">
-                  {{ $t(model.executionMode === 'signal' ? 'strategyCenter.editor.paperCapitalGenericHint' : 'strategyCenter.editor.capitalCurrencyGenericHint') }}
+                  {{ $t(model.executionMode !== 'live' ? 'strategyCenter.editor.paperCapitalGenericHint' : 'strategyCenter.editor.capitalCurrencyGenericHint') }}
                 </div>
                 <div v-if="capitalIsMargin" class="field-hint field-hint--notional">
                   {{ $t(capitalCurrency ? 'strategyCenter.editor.marginNotionalCapacity' : 'strategyCenter.editor.marginNotionalCapacityGeneric', {
@@ -694,7 +704,7 @@ export default {
       return this.supportsStrategyV2Leverage
     },
     capitalFieldLabelKey () {
-      if (this.model.executionMode === 'signal') {
+      if (this.model.executionMode !== 'live') {
         return this.capitalIsMargin
           ? 'strategyCenter.editor.paperInitialMargin'
           : 'strategyCenter.editor.paperInitialCapital'
@@ -898,7 +908,7 @@ export default {
         equityStopLossPct: 0.3,
         equityTakeProfitEnabled: false,
         equityTakeProfitPct: 0.5,
-        executionMode: this.liveTradingEnabled ? 'live' : 'signal',
+        executionMode: this.liveTradingEnabled ? 'live' : 'simulated',
         credentialId: undefined,
         directionMode: '',
         disclaimer: false,
@@ -1053,7 +1063,7 @@ export default {
         equityStopLossPct: equityStopLossPct > 0 ? equityStopLossPct : 0.3,
         equityTakeProfitEnabled: equityTakeProfitPct > 0,
         equityTakeProfitPct: equityTakeProfitPct > 0 ? equityTakeProfitPct : 0.5,
-        executionMode: strategy.execution_mode === 'live' ? 'live' : 'signal',
+        executionMode: strategy.execution_mode === 'live' ? 'live' : (strategy.is_simulated ? 'simulated' : ((strategy.execution_mode || 'signal') === 'signal' ? 'simulated' : 'signal')),
         credentialId: config.credential_id || undefined,
         directionMode: normalizeDirectionMode(config.direction_mode || config.position_side),
         disclaimer: strategy.execution_mode === 'live',
@@ -1535,7 +1545,7 @@ export default {
           leverage: this.model.leverageEnabled ? Number(this.model.leverage || 1) : 1,
           equityStopLossPct: this.model.equityStopLossEnabled ? Number(this.model.equityStopLossPct) : 0,
           equityTakeProfitPct: this.model.equityTakeProfitEnabled ? Number(this.model.equityTakeProfitPct) : 0,
-          executionMode: this.model.executionMode,
+          executionMode: this.model.executionMode === 'simulated' ? 'signal' : this.model.executionMode,
           credentialId: this.model.executionMode === 'live' ? this.model.credentialId : undefined,
           directionMode: this.requiresDirectionMode ? this.effectiveDirectionMode : undefined,
           positionSide: this.requiresDirectionMode ? directionModePositionSide(this.effectiveDirectionMode) : undefined,

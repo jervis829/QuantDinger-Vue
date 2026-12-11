@@ -385,6 +385,7 @@ const locale = {
   "executorStrategies.swap": "Swap",
   "executorStrategies.spot": "Spot",
   "executorStrategies.executionMode": "Execution mode",
+  "executorStrategies.simulated": "Paper trading",
   "executorStrategies.signal": "Signal",
   "executorStrategies.live": "Live",
   "executorStrategies.leverage": "Leverage",
@@ -3020,6 +3021,8 @@ const locale = {
   "trading-assistant.form.executionModeSignal": "Signal only (push notifications)",
   "trading-assistant.form.executionModeLive": "Live trading",
   "trading-assistant.form.executionModeSignalDesc": "The system only sends strategy alerts and signals. You decide whether to place the order manually.",
+  "trading-assistant.form.executionModeSimulated": "Paper trading (simulated)",
+  "trading-assistant.form.executionModeSimulatedDesc": "Simulates fills on real market data with a virtual ledger. No real exchange orders are placed.",
   "trading-assistant.form.executionModeLiveDesc": "The strategy connects to your trading account and places real orders automatically after you confirm the risk setup.",
   "trading-assistant.form.liveTradingCryptoOnlyHint": "Live trading is available for Crypto only. Other markets can only push signals.",
   "trading-assistant.form.liveTradingNotSupportedHint": "Live trading is not available for this market",
@@ -7424,5 +7427,10 @@ export default {
   "settings.universeSync.fixedHistoryWithCodes": "No reliable historical membership was found, so the members synchronized now are fixed from the selected date for: {codes}.",
   "settings.universeSync.historyUnavailableWithCodes": "Current snapshots were updated. Exact historical membership is unavailable for: {codes}.",
   "universe.invalidHistoryDate": "Choose a valid history start date that is not in the future.",
-  "universe.historySourceUnavailable": "No verified historical constituent source is available for this universe."
+  "universe.historySourceUnavailable": "No verified historical constituent source is available for this universe.",
+  "strategyV2.simulatedSourceHint": "Paper trading runs on real market data and records simulated fills without placing real exchange orders.",
+  "strategyCenter.editor.signalExecutionModeDesc": "Sends alerts only; no orders are placed automatically.",
+  "strategyCenter.editor.paperCapitalCurrencyHint": "Paper-trading virtual capital ({currency}), simulated on real market data.",
+  "strategyCenter.editor.paperCapitalGenericHint": "Paper trading uses virtual capital and simulates fills on real market data.",
+  "strategyCenter.editor.capitalCurrencyGenericHint": "Capital is used as this strategy budget.",
 }

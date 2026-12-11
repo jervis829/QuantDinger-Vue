@@ -48,6 +48,17 @@ export const strategyExecutionMode = strategy => {
   return mode === 'live' ? 'live' : 'signal'
 }
 
+export const strategyExecutionModeLabel = strategy => {
+  const label = String((strategy && strategy.execution_mode_label) || '').trim()
+  if (label) return label
+  return strategyExecutionMode(strategy) === 'live' ? '实盘' : '模拟盘'
+}
+
+export const strategyIsSimulated = strategy => {
+  if (typeof strategy?.is_simulated === 'boolean') return strategy.is_simulated
+  return strategyExecutionMode(strategy) !== 'live'
+}
+
 export const strategySymbol = strategy => {
   const config = strategyTradingConfig(strategy)
   // The strategy row is the deployment authority. Older sources may retain an
