@@ -27,7 +27,7 @@ const messages = {
     'strategyCenter.console.title': '策略',
     'strategyCenter.header.badge': '策略執行與監測',
     'strategyCenter.stats.createLive': '新建策略',
-    'strategyCenter.subtitle': '集中查看僅通知與實盤執行模式下的策略狀態、持倉、訂單和收益。',
+    'strategyCenter.subtitle': '查看策略一覽與詳情：模擬盤/實盤狀態、持倉、訂單與收益。',
     'strategyCenter.tabs.overview': '執行概覽',
     'strategyCenter.title': '策略',
     'strategyIde.createLive': '新增執行',
@@ -62,7 +62,7 @@ const messages = {
     'strategyCenter.stats.createLive': 'Neuer Lauf',
     'strategyCenter.subtitle': 'Status, Positionen, Aufträge und Leistung von Benachrichtigungs- und Live-Ausführungen zentral überwachen.',
     'strategyCenter.tabs.overview': 'Laufübersicht',
-    'strategyCenter.title': 'Strategieläufe',
+    'strategyCenter.title': 'Strategien',
     'strategyIde.createLive': 'Neuer Lauf',
     'trading-assistant.guide.primary': 'Neue Strategie / Neuer Lauf',
     'strategyV2.liveTradingDisabled': 'Die Live-Ausführung wurde vom Systemadministrator deaktiviert.'
@@ -73,7 +73,7 @@ const messages = {
     'strategyCenter.stats.createLive': 'Nouvelle exécution',
     'strategyCenter.subtitle': 'Surveillez les stratégies, positions, ordres et performances en mode notification ou exécution réelle.',
     'strategyCenter.tabs.overview': 'Vue des exécutions',
-    'strategyCenter.title': 'Exécutions de stratégies',
+    'strategyCenter.title': 'Stratégies',
     'strategyIde.createLive': 'Nouvelle exécution',
     'trading-assistant.guide.primary': 'Nouvelle stratégie / Nouvelle exécution',
     'strategyV2.liveTradingDisabled': 'L’exécution réelle est désactivée par l’administrateur système.'
@@ -84,7 +84,7 @@ const messages = {
     'strategyCenter.stats.createLive': 'Новый запуск',
     'strategyCenter.subtitle': 'Управляйте состоянием, позициями, ордерами и результатами стратегий в режиме уведомлений или реального исполнения.',
     'strategyCenter.tabs.overview': 'Обзор запусков',
-    'strategyCenter.title': 'Запуски стратегий',
+    'strategyCenter.title': 'Стратегии',
     'strategyIde.createLive': 'Новый запуск',
     'trading-assistant.guide.primary': 'Новая стратегия / Новый запуск',
     'strategyV2.liveTradingDisabled': 'Реальное исполнение отключено системным администратором.'
@@ -95,7 +95,7 @@ const messages = {
     'strategyCenter.stats.createLive': 'สร้างการรัน',
     'strategyCenter.subtitle': 'ติดตามสถานะ ตำแหน่ง คำสั่ง และผลลัพธ์ของโหมดแจ้งเตือนและการส่งคำสั่งจริง',
     'strategyCenter.tabs.overview': 'ภาพรวมการรัน',
-    'strategyCenter.title': 'การรันกลยุทธ์',
+    'strategyCenter.title': 'กลยุทธ์',
     'strategyIde.createLive': 'สร้างการรัน',
     'trading-assistant.guide.primary': 'กลยุทธ์ใหม่ / การรันใหม่',
     'strategyV2.liveTradingDisabled': 'ผู้ดูแลระบบปิดการส่งคำสั่งจริงไว้'
@@ -106,7 +106,7 @@ const messages = {
     'strategyCenter.stats.createLive': 'Lượt chạy mới',
     'strategyCenter.subtitle': 'Theo dõi trạng thái, vị thế, lệnh và hiệu suất ở chế độ chỉ thông báo hoặc giao dịch thật.',
     'strategyCenter.tabs.overview': 'Tổng quan lượt chạy',
-    'strategyCenter.title': 'Chạy chiến lược',
+    'strategyCenter.title': 'Chiến lược',
     'strategyIde.createLive': 'Lượt chạy mới',
     'trading-assistant.guide.primary': 'Chiến lược mới / Lượt chạy mới',
     'strategyV2.liveTradingDisabled': 'Quản trị viên hệ thống đã tắt thực thi giao dịch thật.'
@@ -117,7 +117,7 @@ const messages = {
     'strategyCenter.stats.createLive': 'تشغيل جديد',
     'strategyCenter.subtitle': 'راقب الحالة والمراكز والأوامر والأداء في وضع الإشعارات أو التنفيذ الحقيقي.',
     'strategyCenter.tabs.overview': 'نظرة عامة على التشغيل',
-    'strategyCenter.title': 'تشغيل الاستراتيجيات',
+    'strategyCenter.title': 'الاستراتيجيات',
     'strategyIde.createLive': 'تشغيل جديد',
     'trading-assistant.guide.primary': 'استراتيجية جديدة / تشغيل جديد',
     'strategyV2.liveTradingDisabled': 'عطّل مسؤول النظام التنفيذ الحقيقي.'
