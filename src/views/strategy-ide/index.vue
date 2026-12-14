@@ -10,7 +10,70 @@
       >
         <a-button slot="action" size="small" type="primary" ghost @click="openBacktestCenter">{{ text.backtestTitle }}</a-button>
       </a-alert>
-      <section class="script-panel script-panel--editor">
+      <section v-show="workspaceView === 'list'" class="strategy-overview-panel">
+        <header class="strategy-overview-header">
+          <div class="strategy-overview-heading">
+            <div class="strategy-overview-kicker">{{ $t('strategyIde.overview.kicker') }}</div>
+            <h1 class="strategy-overview-title">{{ $t('strategyIde.overview.title') }}</h1>
+            <p class="strategy-overview-subtitle">{{ $t('strategyIde.overview.subtitle') }}</p>
+          </div>
+          <div class="strategy-overview-actions">
+            <a-input
+              v-model="overviewQuery"
+              class="strategy-overview-search"
+              allow-clear
+              :placeholder="$t('strategyIde.overview.searchPlaceholder')"
+            >
+              <a-icon slot="prefix" type="search" />
+            </a-input>
+            <a-button icon="reload" :loading="loadingScripts" @click="refreshSources">{{ $t('strategyIde.overview.refresh') }}</a-button>
+            <a-button type="primary" icon="plus" @click="createNewDraft({ openTemplate: true, assetType: 'script' })">{{ $t('strategyIde.overview.createCta') }}</a-button>
+            <a-button icon="plus" @click="createNewDraft({ openTemplate: true, assetType: 'portfolio_strategy' })">{{ $t('strategyIde.overview.createPortfolio') }}</a-button>
+          </div>
+        </header>
+
+        <div v-if="!loadingScripts && overviewSources.length" class="strategy-overview-count">
+          {{ $t('strategyIde.overview.count').replace('{count}', overviewSources.length) }}
+        </div>
+
+        <a-spin v-if="loadingScripts && !overviewSources.length" class="strategy-overview-loading" />
+
+        <div v-else-if="!overviewSources.length" class="strategy-overview-empty">
+          <a-empty :description="$t('strategyIde.overview.emptyDesc')">
+            <a-button type="primary" icon="plus" @click="createNewDraft({ openTemplate: true, assetType: 'script' })">{{ $t('strategyIde.overview.createCta') }}</a-button>
+          </a-empty>
+        </div>
+
+        <div v-else class="strategy-overview-grid">
+          <button
+            v-for="item in overviewSources"
+            :key="item.id"
+            type="button"
+            class="strategy-overview-card"
+            @click="openSource(item.id)"
+          >
+            <div class="strategy-overview-card-top">
+              <span
+                class="strategy-overview-type"
+                :class="item.asset_type === 'portfolio_strategy' ? 'is-portfolio' : 'is-script'"
+              >
+                {{ item.asset_type === 'portfolio_strategy' ? $t('strategyIde.overview.typePortfolio') : $t('strategyIde.overview.typeScript') }}
+              </span>
+              <span class="strategy-overview-badges">
+                <a-tag v-if="item.visibility === 'public'" color="green">{{ $t('strategyIde.overview.published') }}</a-tag>
+                <a-tag v-if="item.source_marketplace_indicator_id" color="blue">{{ $t('strategyIde.overview.purchased') }}</a-tag>
+              </span>
+            </div>
+            <strong class="strategy-overview-name">{{ item.name || item.optionLabel }}</strong>
+            <p class="strategy-overview-desc">{{ item.description || $t('strategyIde.overview.noDescription') }}</p>
+            <div class="strategy-overview-meta">
+              <span>{{ $t('strategyIde.overview.updatedPrefix') }} {{ formatSourceUpdated(item.updated_at) }}</span>
+              <a-icon type="right" />
+            </div>
+          </button>
+        </div>
+      </section>
+      <section v-show="workspaceView === 'editor'" class="script-panel script-panel--editor">
         <strategy-editor
           ref="scriptEditor"
           :key="editorKey"
@@ -48,6 +111,11 @@
           <template #toolbar>
             <div class="ide-toolbar">
               <div class="toolbar-left">
+                <a-tooltip :title="$t('strategyIde.overview.back')">
+                  <a-button class="ide-icon-btn strategy-back-to-overview" @click="backToStrategyOverview">
+                    <a-icon type="arrow-left" />
+                  </a-button>
+                </a-tooltip>
                 <div class="strategy-workspace-switcher">
                   <div class="strategy-workspace-copy">
                     <strong>{{ currentWorkspaceTitle }}</strong>
@@ -234,7 +302,7 @@
     </div>
 
     <button
-      v-show="!aiPanelExpanded"
+      v-show="!aiPanelExpanded && workspaceView === 'editor'"
       ref="strategyAiLauncher"
       class="strategy-ai-launcher"
       type="button"
@@ -250,7 +318,7 @@
     </button>
 
     <div
-      v-show="aiPanelExpanded"
+      v-show="aiPanelExpanded && workspaceView === 'editor'"
       id="strategy-ai-dialog"
       ref="strategyAiDialog"
       role="dialog"
@@ -726,6 +794,7 @@ import { getSymbolCapabilities, getWatchlist } from '@/api/market'
 import { CRYPTO_EXCHANGE_IDS, normalizeExchangeId, normalizeMarketType } from '@/utils/marketContext'
 import { loadEnabledMarketOptions } from '@/utils/marketModules'
 import { groupWatchlistAssets, watchlistAssetKey, watchlistContextLabel } from '@/utils/watchlistAssets'
+import { normalizeTimestampMilliseconds } from '@/utils/strategyRuntime'
 import {
   applyStrategyRuntimeConfigToCode,
   extractStrategyRuntimeContractFromCode,
@@ -787,6 +856,8 @@ export default {
   data () {
     return {
       scriptSources: [],
+      workspaceView: 'list',
+      overviewQuery: '',
       loadingScripts: false,
       selectedScriptId: undefined,
       strategySourceDropdownVisible: false,
@@ -949,6 +1020,20 @@ export default {
           item && item.description,
           item && item.short_name,
           item && item.symbol
+        ]
+        return values.some(value => String(value || '').toLowerCase().includes(query))
+      })
+    },
+    overviewSources () {
+      const query = String(this.overviewQuery || '').trim().toLowerCase()
+      const list = this.allScriptOptions.slice()
+      if (!query) return list
+      return list.filter(item => {
+        const values = [
+          item && item.name,
+          item && item.optionLabel,
+          item && item.description,
+          item && item.asset_type
         ]
         return values.some(value => String(value || '').toLowerCase().includes(query))
       })
@@ -1167,6 +1252,13 @@ export default {
     },
     '$route.query.sourceId' () {
       this.applyStrategyRouteSource()
+    },
+    workspaceView (value) {
+      if (value === 'editor') {
+        this.$nextTick(() => {
+          try { window.dispatchEvent(new Event('resize')) } catch (e) {}
+        })
+      }
     }
   },
   mounted () {
@@ -1824,13 +1916,10 @@ export default {
       }
       const routeId = this.getInitialRouteSourceId()
       const hasRouteSource = routeId && this.allScriptOptions.some(item => String(item.id) === String(routeId))
-      const firstId = this.scriptOptions.length ? this.scriptOptions[0].id : ''
       if (hasRouteSource) {
         await this.openSource(routeId, { updateRoute: false })
-      } else if (firstId) {
-        await this.openSource(firstId, { updateRoute: true })
       } else {
-        this.createNewDraft({ openTemplate: false, showOnboarding: true })
+        this.workspaceView = 'list'
       }
       this.applyIndicatorConvertRouteOnce()
     },
@@ -1877,7 +1966,16 @@ export default {
     async applyStrategyRouteSource () {
       if (this._initialPagePromise) await this._initialPagePromise
       const sourceId = this.getInitialRouteSourceId()
-      if (!sourceId || String(this.currentSourceId || '') === sourceId) return
+      if (!sourceId) {
+        if (!this.isDraftRoute() && !this.isIndicatorConvertRoute()) {
+          this.workspaceView = 'list'
+        }
+        return
+      }
+      if (String(this.currentSourceId || '') === sourceId) {
+        this.workspaceView = 'editor'
+        return
+      }
       await this.openSource(sourceId, { updateRoute: false })
     },
     getRouteAssetType () {
@@ -1962,6 +2060,18 @@ export default {
       this.strategySourceDropdownVisible = false
       this.handleScriptSelect(id)
     },
+    backToStrategyOverview () {
+      this.workspaceView = 'list'
+      this.strategySourceDropdownVisible = false
+      this.overviewQuery = ''
+      this.replaceRouteQuery({})
+      this.loadSources()
+    },
+    formatSourceUpdated (value) {
+      if (!value) return ''
+      const date = new Date(normalizeTimestampMilliseconds(value))
+      return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString()
+    },
     async openSource (id, options = {}) {
       const sourceId = String(id || '').trim()
       if (!sourceId) return
@@ -1972,6 +2082,7 @@ export default {
           throw new Error(this.text.loadScriptFailed)
         }
         this.applySource(source)
+        this.workspaceView = 'editor'
         if (options.updateRoute !== false) {
           this.writeRouteSource(this.currentSourceId)
         }
@@ -2021,6 +2132,7 @@ export default {
       this.strategyOnboardingDismissed = true
     },
     createNewDraft ({ openTemplate = false, updateRoute = true, assetType = this.currentAssetType, showOnboarding = false } = {}) {
+      this.workspaceView = 'editor'
       this.currentSource = null
       this.currentSourceId = null
       this.selectedScriptId = undefined
@@ -4286,6 +4398,138 @@ export default {
   .strategy-ide-shell .strategy-ai-floating { right: 12px; bottom: 12px; width: calc(100vw - 24px); height: calc(100dvh - 88px); }
   .strategy-ide-shell .strategy-ai-launcher { right: 16px; bottom: 16px; }
 }
+
+.strategy-overview-panel {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 24px 28px 40px;
+  background: var(--ide-bg, #f6f7f9);
+}
+.strategy-overview-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.strategy-overview-kicker {
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ide-text-muted, #7d899b);
+}
+.strategy-overview-title {
+  margin: 4px 0 6px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ide-text-primary, #1f2733);
+}
+.strategy-overview-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ide-text-secondary, #7d899b);
+}
+.strategy-overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.strategy-overview-search {
+  width: 240px;
+  max-width: 100%;
+}
+.strategy-overview-count {
+  margin: 10px 2px 16px;
+  font-size: 12px;
+  color: var(--ide-text-muted, #7d899b);
+}
+.strategy-overview-loading {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+}
+.strategy-overview-empty {
+  padding: 56px 0;
+}
+.strategy-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.strategy-overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  width: 100%;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--ide-border, #e6e9ef);
+  background: var(--ide-surface, #fff);
+  cursor: pointer;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.strategy-overview-card:hover {
+  border-color: #2f6bff;
+  box-shadow: 0 8px 24px rgba(47, 107, 255, .12);
+  transform: translateY(-1px);
+}
+.strategy-overview-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.strategy-overview-type {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(47, 107, 255, .1);
+  color: #2f6bff;
+}
+.strategy-overview-type.is-portfolio {
+  background: rgba(124, 58, 237, .12);
+  color: #7c3aed;
+}
+.strategy-overview-badges .ant-tag { margin: 0; }
+.strategy-overview-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ide-text-primary, #1f2733);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.strategy-overview-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ide-text-secondary, #7d899b);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 40px;
+}
+.strategy-overview-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ide-text-muted, #9aa4b2);
+  margin-top: 2px;
+}
+.theme-dark .strategy-overview-panel { background: #14181f; }
+.theme-dark .strategy-overview-card {
+  background: #1b212b;
+  border-color: #2a3240;
+}
+.theme-dark .strategy-overview-name { color: #e7ebf1; }
+.theme-dark .strategy-overview-title { color: #e7ebf1; }
 </style>
 
 <style lang="less">
